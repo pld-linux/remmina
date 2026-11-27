@@ -58,6 +58,7 @@ BuildRequires:	spice-protocol
 %{?with_vte:BuildRequires:	vte-devel >= 0.38}
 BuildRequires:	wayland-devel
 BuildRequires:	xorg-lib-libxkbcommon-devel
+BuildConflicts:	plasma-wayland-protocols
 Requires(post,postun):	desktop-file-utils
 Requires(post,postun):	gtk-update-icon-cache
 Requires(post,postun):	shared-mime-info
@@ -277,16 +278,16 @@ rm -rf $RPM_BUILD_ROOT
 
 %files plugins-exec
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/remmina/plugins/remmina-plugin-exec.so
+%{_libdir}/remmina/plugins/remmina-plugin-exec.so
 
 %files plugins-python_wrapper
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/remmina/plugins/remmina-plugin-python_wrapper.so
+%{_libdir}/remmina/plugins/remmina-plugin-python_wrapper.so
 
 %if %{with rdp}
 %files plugins-rdp
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/remmina/plugins/remmina-plugin-rdp.so
+%{_libdir}/remmina/plugins/remmina-plugin-rdp.so
 %{_iconsdir}/hicolor/*/emblems/org.remmina.Remmina-rdp-ssh-symbolic.svg
 %{_iconsdir}/hicolor/*/emblems/org.remmina.Remmina-rdp-symbolic.svg
 %endif
@@ -294,13 +295,13 @@ rm -rf $RPM_BUILD_ROOT
 %if %{with secret}
 %files plugins-secret
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/remmina/plugins/remmina-plugin-secret.so
+%{_libdir}/remmina/plugins/remmina-plugin-secret.so
 %endif
 
 %if %{with spice}
 %files plugins-spice
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/remmina/plugins/remmina-plugin-spice.so
+%{_libdir}/remmina/plugins/remmina-plugin-spice.so
 %{_iconsdir}/hicolor/*/emblems/org.remmina.Remmina-spice-symbolic.svg
 %{_iconsdir}/hicolor/*/emblems/org.remmina.Remmina-spice-ssh-symbolic.svg
 %endif
@@ -308,7 +309,7 @@ rm -rf $RPM_BUILD_ROOT
 %if %{with vnc}
 %files plugins-vnc
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/remmina/plugins/remmina-plugin-vnc.so
+%{_libdir}/remmina/plugins/remmina-plugin-vnc.so
 %{_iconsdir}/hicolor/*/emblems/org.remmina.Remmina-vnc-ssh-symbolic.svg
 %{_iconsdir}/hicolor/*/emblems/org.remmina.Remmina-vnc-symbolic.svg
 %endif
@@ -316,7 +317,7 @@ rm -rf $RPM_BUILD_ROOT
 %if %{with www}
 %files plugins-www
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/remmina/plugins/remmina-plugin-www.so
+%{_libdir}/remmina/plugins/remmina-plugin-www.so
 %{_iconsdir}/hicolor/*/emblems/org.remmina.Remmina-www-symbolic.svg
 %endif
 
